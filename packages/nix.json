@@ -31,6 +31,7 @@
     "jira-cli-go",
     "jq",
     "jqp",
+    "just",
     "keychain",
     "llmfit",
     "lua51Packages.lua",
