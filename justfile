@@ -25,3 +25,6 @@ darwin-switch host=host:
 
 update:
   nix run .#update
+
+pkg *args:
+  nix run .#pkg -- {{args}}

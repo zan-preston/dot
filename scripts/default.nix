@@ -14,4 +14,11 @@
       update-releases
     '';
   };
+  pkg = pkgs.writeShellApplication {
+    name = "pkg";
+    # jq programs contain $vars that must not expand in the shell
+    excludeShellChecks = ["SC2016"];
+    runtimeInputs = with pkgs; [curl jq git gum];
+    text = builtins.readFile ./pkg.sh;
+  };
 }
