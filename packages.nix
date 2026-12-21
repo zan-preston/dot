@@ -52,6 +52,7 @@
     nmap
     obsidian
     ollama
+    omp
     opencode
     pandoc
     podman-tui
