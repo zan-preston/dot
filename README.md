@@ -2,8 +2,6 @@
 
 Packages and configuration for [home-manager](https://github.com/nix-community/home-manager) and [nix-darwin](https://github.com/LnL7/nix-darwin).
 
-Heavily ~~stolen~~ inspired by [ereslibre's](https://github.com/ereslibre/dotfiles/tree/b7b657cd802ba3ba138c3d05b23bdf02802924d9) dotfiles repo
-
 ## Layout
 
 ```
@@ -47,4 +45,4 @@ scripts/               dev-shell commands: pkg, update, update-releases
 
 ## 2024-06-24 Rework
 
-I reworked this matching the style mentioned above due to wanting to more easily extend my config between machines. I looked at a few examples, some of which used flake-parts, but in the end, I decided this was the simplest path for me to understand, maintain, and extend going forward.
+I reworked this to more easily extend my config between machines. I looked at a few examples, some of which used flake-parts, but in the end, I decided plain modules were the simplest path for me to understand, maintain, and extend going forward.

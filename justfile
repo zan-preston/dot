@@ -1,3 +1,4 @@
+# The switch/build/install-nix recipes originate from https://github.com/ereslibre/homelab
 user := env_var('USER')
 host := "$(hostname -s)"
 defaultUserAtHost := user + '@' + host
