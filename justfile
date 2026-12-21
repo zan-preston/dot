@@ -15,7 +15,7 @@ install-nix:
   curl -L https://nixos.org/nix/install | sh
 
 fmt:
-  nix fmt
+  nix fmt .
 
 darwin-build host=host:
   nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- build --flake .#{{host}}
