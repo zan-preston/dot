@@ -25,14 +25,16 @@
   in
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
+      scripts = import ./scripts {inherit pkgs;};
     in {
       formatter = pkgs.alejandra;
       checks.fmt =
         pkgs.runCommand "fmt-check" {nativeBuildInputs = [pkgs.alejandra];}
         "alejandra --check ${./.} && touch $out";
       devShells.default = pkgs.mkShell {
-        packages = [pkgs.alejandra pkgs.just pkgs.jq];
+        packages = [pkgs.alejandra pkgs.just pkgs.jq] ++ builtins.attrValues scripts;
       };
+      packages = scripts;
       apps.default = {
         type = "app";
         program = "${home-manager.packages.${system}.default}/bin/home-manager";

@@ -1,1 +1,1 @@
-[(import ./mole.nix)]
+[(import ./mole.nix) (import ./releases.nix)]

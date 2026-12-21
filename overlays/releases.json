@@ -1,0 +1,9 @@
+{
+  "aerospace": {
+    "repo": "nikitabobko/AeroSpace",
+    "tagPrefix": "v",
+    "asset": "AeroSpace-v{version}.zip",
+    "version": "0.22.2-Beta",
+    "hash": "sha256-PbgebZC5nGBblF8GXYKSwKXoHVmeGRRuc/ts4+gpLcE="
+  }
+}

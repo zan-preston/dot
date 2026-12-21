@@ -22,3 +22,6 @@ darwin-build host=host:
 
 darwin-switch host=host:
   sudo nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- switch --flake .#{{host}}
+
+update:
+  nix run .#update
