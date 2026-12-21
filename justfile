@@ -15,10 +15,10 @@ install-nix:
   curl -L https://nixos.org/nix/install | sh
 
 fmt:
-  find . -name "*.nix" | xargs nix develop --command alejandra
+  nix fmt
 
 darwin-build host=host:
   nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- build --flake .#{{host}}
 
 darwin-switch host=host:
-  nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- switch --flake .#{{host}}
+  sudo nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- switch --flake .#{{host}}
