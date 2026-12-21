@@ -1,15 +1,22 @@
-final: prev: {
+# Built from source at the release tag pinned in releases.json
+# (version, source hash and vendorHash are bumped by `update-releases`).
+final: prev: let
+  r = final.lib.importJSON ./releases.json;
+  mole = r.mole;
+  repo = final.lib.splitString "/" mole.repo;
+in {
   mole = final.buildGoModule {
     pname = "mole";
-    version = "latest";
+    inherit (mole) version vendorHash;
     src = final.fetchFromGitHub {
-      owner = "tw93";
-      repo = "Mole";
-      rev = "main";
-      hash = "sha256-V55LOHRwbikYpir3oD+uVkw05bWmMfA3mY3DcNDslwY=";
+      owner = builtins.elemAt repo 0;
+      repo = builtins.elemAt repo 1;
+      rev = "${mole.tagPrefix}${mole.version}";
+      hash = mole.hash;
     };
     proxyVendor = true;
-    vendorHash = "sha256-8jpELwcEVdo2gV9KbJz5KttluSRN+hYQeo+ZZ4gFkTk=";
+    # upstream tests shell out to ps/netstat/hostname, unavailable in the sandbox
+    doCheck = false;
     subPackages = ["cmd/analyze" "cmd/status"];
     postInstall = ''
       mkdir -p $out/bin $out/lib

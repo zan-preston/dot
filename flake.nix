@@ -44,6 +44,15 @@
         packages = [pkgs.alejandra pkgs.just pkgs.jq] ++ builtins.attrValues scripts;
       };
       packages = scripts;
+      # nixpkgs with this flake's overlays; `update-releases` builds from here
+      legacyPackages = import nixpkgs {
+        inherit system;
+        overlays = import ./overlays;
+        config = {
+          allowUnfree = true;
+          allowUnsupportedSystem = true;
+        };
+      };
       apps.default = {
         type = "app";
         program = "${home-manager.packages.${system}.default}/bin/home-manager";

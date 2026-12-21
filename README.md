@@ -34,11 +34,12 @@ scripts/               dev-shell commands: pkg, update, update-releases
 
 - **A host:** add an entry to `hosts/default.nix`. Use `homes` for home-manager and `darwins` for nix-darwin.
 - **Configuration:** add a file under `modules/home/` or `modules/darwin/` and list it in that directory's `default.nix` imports. Modules receive `host` (the entry from `hosts/default.nix`) as an argument.
-- **A package newer than nixpkgs:** add an entry to `overlays/releases.json` (`repo`, `tagPrefix`, `asset`, placeholder `version`/`hash`) and an override in `overlays/releases.nix` mirroring `aerospace`, then run `just update`. The override only applies while it is newer than nixpkgs.
+- **A package newer than nixpkgs:** add an entry to `overlays/releases.json` and an override in `overlays/releases.nix` mirroring `aerospace`, then run `just update`. The override only applies while it is newer than nixpkgs. Entry fields: `repo`, `tagPrefix`, optional `asset` (release download name with a `{version}` placeholder), and placeholder `version`/`hash`.
+- **A Go package built from a release tag:** like `mole` (`overlays/mole.nix`). Omit `asset` so the tag's source archive is pinned, and add an empty `vendorHash` field so the updater maintains it too.
 
 ## Release tracking
 
-`nix flake update` cannot see GitHub releases, so `just update` (and the scheduled GitHub Action, which opens a PR) runs `nix flake update` and then `update-releases`, which reads each entry in `overlays/releases.json`, finds the latest release and rewrites `version` and `hash`.
+`nix flake update` cannot see GitHub releases, so `just update` (and the scheduled GitHub Action, which opens a PR) runs `nix flake update` and then `update-releases`, which reads each entry in `overlays/releases.json`, finds the latest release and rewrites `version` and `hash`. For entries with a `vendorHash` (Go packages) it then builds the vendor derivation with a placeholder hash and records the real one; if that fails, the file is restored. `mole` is pinned this way.
 
 ## Homebrew
 
