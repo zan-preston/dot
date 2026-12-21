@@ -9,6 +9,6 @@
     inputs.nix-darwin.lib.darwinSystem {
       inherit (host) system;
       specialArgs = {inherit host inputs;};
-      modules = [../modules/darwin];
+      modules = [inputs.nix-homebrew.darwinModules.nix-homebrew ../modules/darwin];
     };
 }
