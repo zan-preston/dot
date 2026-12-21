@@ -1,3 +1,4 @@
+# The switch/build/install-nix recipes originate from https://github.com/ereslibre/homelab
 user := env_var('USER')
 host := "$(hostname -s)"
 defaultUserAtHost := user + '@' + host
@@ -15,10 +16,16 @@ install-nix:
   curl -L https://nixos.org/nix/install | sh
 
 fmt:
-  find . -name "*.nix" | xargs nix develop --command alejandra
+  nix fmt .
 
 darwin-build host=host:
   nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- build --flake .#{{host}}
 
 darwin-switch host=host:
-  nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- switch --flake .#{{host}}
+  sudo nix run --extra-experimental-features nix-command --extra-experimental-features flakes nix-darwin -- switch --flake .#{{host}}
+
+update:
+  nix run .#update
+
+pkg *args:
+  nix run .#pkg -- {{args}}

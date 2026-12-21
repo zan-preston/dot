@@ -2,21 +2,31 @@ name: update-flake-lock
 on:
   workflow_dispatch: # allows manual triggering
   schedule:
-    - cron: '0 0 */2 * *' # runs weekly on Sunday at 00:00
+    - cron: '0 0 */2 * *' # runs every other day at 00:00
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   lockfile:
-#   runs-on: macos-latest
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v12
-      - name: Update flake.lock
-        uses: DeterminateSystems/update-flake-lock@v23
+      - name: Update flake.lock and release pins
+        run: nix run .#update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
         with:
-          pr-title: "Update flake.lock" # Title of PR to be created
-          pr-labels: |                  # Labels to be set on the PR
+          branch: update_flake_lock_action
+          title: "Update flake.lock and releases"
+          commit-message: "flake: update inputs and releases"
+          labels: |
             dependencies
             automated
+          delete-branch: true
