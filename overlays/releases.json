@@ -3,14 +3,14 @@
     "repo": "nikitabobko/AeroSpace",
     "tagPrefix": "v",
     "asset": "AeroSpace-v{version}.zip",
-    "version": "0.22.2-Beta",
-    "hash": "sha256-PbgebZC5nGBblF8GXYKSwKXoHVmeGRRuc/ts4+gpLcE="
+    "version": "0.23.0-Beta",
+    "hash": "sha256-4qrUipy0/Macwv6Pz3ByNPpT2m/kpl2kCj+QzeBvA44="
   },
   "mole": {
     "repo": "tw93/Mole",
     "tagPrefix": "V",
-    "version": "1.77.0",
-    "hash": "sha256-aTONxbKVSYCUk75lhWvmLhEXvCnCEtbw6ExGZRb5aY4=",
-    "vendorHash": "sha256-oKqWOTQyksW5Iyr8otTNQf6lnQnLZ0u1TZx5bRJDYyk="
+    "version": "1.78.0",
+    "hash": "sha256-xS189kn250isOcFWQAzXZs/9pt/aygmhV/11dAu1nzg=",
+    "vendorHash": "sha256-eaQxPoZBrXqdo/6Jr3JUSeDxxGg3Wk+fI7fiS8AiQjQ="
   }
 }
